@@ -2,7 +2,7 @@
     "name": "TaskFlow Agent",
     "short_name": "TaskFlow",
     "description": "Розумний агент для керування завданнями з автопереносом",
-    "start_url": "/",
+    "start_url": "/taskflow/",
     "display": "standalone",
     "background_color": "#6366f1",
     "theme_color": "#6366f1",
