@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6366f1">
+    <title>TaskFlow Agent</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">🤖 TaskFlow</div>
+            <div class="date-display" id="currentDate"></div>
+            <button class="settings-btn" onclick="toggleSettings()">⚙️</button>
+        </header>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <span class="stat-number" id="totalTasks">0</span>
+                <span class="stat-label">Всього</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="completedTasks">0</span>
+                <span class="stat-label">Виконано</span>
+            </div>
+            <div class="stat">
+                <span class="stat-number" id="pendingTasks">0</span>
+                <span class="stat-label">В очікуванні</span>
+            </div>
+        </div>
+
+        <!-- Add Task Section -->
+        <div class="add-task-section">
+            <input 
+                type="text" 
+                id="taskInput" 
+                placeholder="Що потрібно зробити?" 
+                maxlength="200"
+            >
+            <select id="prioritySelect">
+                <option value="low">🟢 Низький</option>
+                <option value="medium" selected>🟡 Середній</option>
+                <option value="high">🔴 Високий</option>
+            </select>
+            <button onclick="addTask()" class="btn-add">➕ Додати</button>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all" onclick="setFilter('all')">Всі</button>
+            <button class="filter-btn" data-filter="pending" onclick="setFilter('pending')">Активні</button>
+            <button class="filter-btn" data-filter="completed" onclick="setFilter('completed')">Виконані</button>
+            <button class="filter-btn" data-filter="overdue" onclick="setFilter('overdue')">Прострочені</button>
+        </div>
+
+        <!-- Tasks List -->
+        <div class="tasks-container" id="tasksContainer">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">📋</div>
+                <p>Немає завдань на сьогодні</p>
+                <p class="empty-hint">Додайте своє перше завдання вище 👆</p>
+            </div>
+        </div>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notificationPanel">
+            <h3>🔔 Нагадування</h3>
+            <div id="notificationList"></div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <h2>⚙️ Налаштування</h2>
+                
+                <div class="setting-group">
+                    <label>⏰ Час щоденного нагадування</label>
+                    <input type="time" id="reminderTime" value="09:00">
+                </div>
+
+                <div class="setting-group">
+                    <label>🔔 Увімкнути сповіщення</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="notificationsEnabled" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label>🌙 Темна тема</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="darkMode" onchange="toggleDarkMode()">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting-group">
+                    <label>🗑️ Очистити всі дані</label>
+                    <button onclick="clearAllData()" class="btn-danger">Очистити</button>
+                </div>
+
+                <button onclick="toggleSettings()" class="btn-close">Закрити</button>
+            </div>
+        </div>
+
+        <!-- Floating Action Button (Mobile) -->
+        <button class="fab" onclick="focusInput()" aria-label="Додати завдання">+</button>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
